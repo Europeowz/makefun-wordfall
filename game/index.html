@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wordfall</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="game-header">
+      <div class="logo-area">
+        <h1>WORDFALL</h1>
+        <p class="subtitle">letters rain, words save you</p>
+      </div>
+      <div class="hud-panel">
+        <div class="hud-item" title="Current Score">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item" title="Words Found">
+          <span class="hud-label">Words</span>
+          <span id="hud-words-count" class="hud-value">0</span>
+        </div>
+        <div class="hud-item" title="Best Word">
+          <span class="hud-label">Best Word</span>
+          <span id="hud-best-word" class="hud-value">—</span>
+        </div>
+        <div class="hud-item" title="Rain Speed Level">
+          <span class="hud-label">Rain Speed</span>
+          <span id="hud-speed" class="hud-value">Lv.1</span>
+        </div>
+        <div class="hud-item next-preview-box" title="Next Letter Preview">
+          <span class="hud-label">Next</span>
+          <div id="hud-next-letter" class="next-letter-badge">?</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <section class="board-section">
+        <div id="board" class="game-board" role="grid" aria-label="Wordfall Letter Grid"></div>
+        
+        <div class="selection-tray" id="selection-tray">
+          <div class="current-word-display" id="current-word">Click tiles to spell word...</div>
+          <div class="tray-actions">
+            <button id="clear-btn" class="btn secondary-btn" title="Clear selection (Esc / Backspace)">Clear</button>
+            <button id="submit-btn" class="btn primary-btn" title="Submit word (Enter)" disabled>Submit</button>
+          </div>
+        </div>
+
+        <div id="feedback-line" class="feedback-line" aria-live="polite">Welcome to Wordfall! Click adjacent tiles to spell words.</div>
+      </section>
+
+      <aside class="sidebar-section">
+        <div class="sidebar-card">
+          <h3>Found Words</h3>
+          <ul id="found-words-list" class="found-words-list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+        <div class="sidebar-actions">
+          <button id="how-to-btn" class="btn text-btn">How To Play</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Overlays -->
+    <!-- Title Screen Overlay -->
+    <div id="title-overlay" class="overlay active">
+      <div class="overlay-content modal-card">
+        <h2>WORDFALL</h2>
+        <p class="overlay-subtitle">Letters rain down. Words save you.</p>
+        <div class="rules-summary">
+          <p>✨ Click adjacent tiles (8-direction) to spell English words of 3+ letters.</p>
+          <p>🌧️ Letters rain faster as you score. Don't let columns fill to the top!</p>
+        </div>
+        <div class="modal-buttons">
+          <button id="start-btn" class="btn primary-btn large-btn">Play Game</button>
+          <button id="overlay-how-btn" class="btn secondary-btn">How To Play</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How To Play Overlay -->
+    <div id="howto-overlay" class="overlay">
+      <div class="overlay-content modal-card">
+        <h2>How To Play</h2>
+        <div class="instructions-body">
+          <ul>
+            <li><strong>Selection:</strong> Click or hover/drag across adjacent tiles (horizontal, vertical, or diagonal) to form words.</li>
+            <li><strong>Submission:</strong> Click <strong>Submit</strong> or press <strong>Enter</strong> to bank your word. Press <strong>Clear</strong> or <strong>Esc / Backspace</strong> to clear.</li>
+            <li><strong>Scoring:</strong> Score = (sum of letter values) × word length. Rare letters (Q, Z, J, X) give massive points!</li>
+            <li><strong>Gravity:</strong> Clearing words removes tiles and drops everything above down, buying valuable breathing room.</li>
+            <li><strong>Game Over:</strong> If any column fills to the very top row, the round ends.</li>
+          </ul>
+        </div>
+        <div class="modal-buttons">
+          <button id="close-howto-btn" class="btn primary-btn">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay">
+      <div class="overlay-content modal-card">
+        <h2>Game Over</h2>
+        <p class="gameover-reason">A column filled to the top!</p>
+        <div class="stats-summary">
+          <div class="stat-row"><span>Final Score:</span> <strong id="final-score">0</strong></div>
+          <div class="stat-row"><span>Words Found:</span> <strong id="final-words">0</strong></div>
+          <div class="stat-row"><span>Best Word:</span> <strong id="final-best">—</strong></div>
+        </div>
+        <div class="modal-buttons">
+          <button id="restart-btn" class="btn primary-btn large-btn">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visually hidden ARIA live status -->
+    <div id="aria-announcer" class="sr-only" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
